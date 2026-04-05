@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEnv Email Triage Dashboard</title>
+    <!-- Premium UI Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Overlay for End Game scoring -->
+        <div id="score-overlay" class="hidden">
+            <div class="glass-modal">
+                <h2 id="final-score-title">Task Complete!</h2>
+                <div class="score-ring">
+                    <span id="score-text">1.0</span>
+                </div>
+                <p>Environment Grader Finished.</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="resetEnv('easy')">Play Easy</button>
+                    <button class="btn btn-primary" onclick="resetEnv('medium')">Play Medium</button>
+                    <button class="btn btn-primary" onclick="resetEnv('hard')">Play Hard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="logo-circle">📧</div>
+                <h2>OpenEnv Triage</h2>
+            </div>
+            
+            <div class="task-selector">
+                <h3>Select Scenario</h4>
+                <select id="task-dropdown" onchange="runSelectedTask()">
+                    <option value="easy">Easy: Delete Spam</option>
+                    <option value="medium">Medium: Reply Check</option>
+                    <option value="hard">Hard: Full Triage</option>
+                </select>
+                <div class="score-pill">Reward: <span id="reward-counter">0.0</span></div>
+            </div>
+
+            <nav class="folder-list">
+                <h3>Folders</h3>
+                <ul id="folder-ul">
+                    <!-- Javascript populates Active Classes here -->
+                    <li onclick="switchFolder('INBOX')" id="btn-inbox" class="active">Inbox</li>
+                    <li onclick="switchFolder('WORK')" id="btn-work">Work</li>
+                    <li onclick="switchFolder('PERSONAL')" id="btn-personal">Personal</li>
+                    <li onclick="switchFolder('SPAM')" id="btn-spam">Spam</li>
+                    <li onclick="switchFolder('TRASH')" id="btn-trash">Trash</li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p id="system-status" class="status-text animate-pulse">Waiting for environment...</p>
+                <button class="btn btn-danger btn-full" onclick="markDone()">[FINISH TASK]</button>
+            </div>
+        </aside>
+
+        <!-- Mail List Column -->
+        <section class="mail-list glass-panel">
+            <header>
+                <h3 id="current-folder-title">Inbox</h3>
+            </header>
+            <div class="list-container" id="email-list-container">
+                <!-- Emails injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Email Reader / Action Pane -->
+        <main class="reading-pane glass-panel">
+            <div id="no-selection" class="empty-state">
+                <span class="icon">📫</span>
+                <h3>Select an email to read</h3>
+            </div>
+            
+            <div id="email-content" class="hidden">
+                <header class="email-header">
+                    <h2 id="email-subject">Subject</h2>
+                    <div class="meta">
+                        <span class="sender" id="email-sender">Sender</span>
+                        <span class="timestamp" id="email-time">Time</span>
+                    </div>
+                </header>
+                <div class="email-body" id="email-body-text">
+                    Body text goes here.
+                </div>
+                
+                <footer class="email-actions">
+                    <div class="action-bar">
+                        <h4>Agent Actions (Pydantic Mapping)</h4>
+                        <div class="btn-row">
+                            <button class="btn btn-outline" onclick="moveEmail('WORK')">Move to Work</button>
+                            <button class="btn btn-outline" onclick="moveEmail('PERSONAL')">Move to Personal</button>
+                            <button class="btn btn-outline" onclick="moveEmail('SPAM')">Mark Spam</button>
+                            <button class="btn btn-danger" onclick="deleteEmail()">Delete</button>
+                        </div>
+                        
+                        <div class="reply-box mt-10">
+                            <textarea id="reply-input" placeholder="Type your AI reply here..."></textarea>
+                            <button class="btn btn-primary" onclick="submitReply()">Send Reply Action</button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

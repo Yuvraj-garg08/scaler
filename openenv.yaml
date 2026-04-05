@@ -1,0 +1,7 @@
+---
+name: "EmailTriage"
+version: "1.0.0"
+description: "A real-world task simulation environment for an AI agent to perform email triage."
+tags: ["email", "productivity", "text-based", "triage"]
+entry_point: "environment:EmailTriageEnv"
+author: "yuvra"
